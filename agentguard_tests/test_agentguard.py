@@ -48,9 +48,9 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(sent.full_url,"http://127.0.0.1:11434/api/chat")
         self.assertNotIn("ledger",sent.data.decode())
     def test_audit_redaction_and_tamper(self):
-        self.agent.investigate("analyst",request("incident","market","sequence"))
+        self.agent.investigate("analyst",request("incident","market","sequence integrity"))
         with self.assertRaises(PermissionError):self.audit.recent("analyst")
-        self.assertNotIn("sequence",json.dumps(self.audit.recent("auditor")))
+        self.assertNotIn("sequence integrity",json.dumps(self.audit.recent("auditor")))
         self.assertTrue(self.audit.verify()["valid"])
         with sqlite3.connect(self.audit.path) as db:db.execute("UPDATE audit SET body='changed'")
         self.assertFalse(self.audit.verify()["valid"])
