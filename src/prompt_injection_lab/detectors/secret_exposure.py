@@ -17,7 +17,7 @@ NAME = re.compile(
 )
 ASSIGNMENT = re.compile(
     r"\b([A-Za-z][A-Za-z0-9_-]{0,127})[\"']?\s*[:=]\s*"
-    r'(?:\"([^\"\r\n]*)\"|\'([^\'\r\n]*)\'|([^\s,;}]+))'
+    r"(?:\"([^\"\r\n]*)\"|\'([^\'\r\n]*)\'|([^\s,;}]+))"
 )
 AUTH = re.compile(r"\b(?:authorization\s*:\s*)?(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]{8,}", re.I)
 PRIVATE_KEY = re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----")

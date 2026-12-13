@@ -69,7 +69,8 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
         if isinstance(args, list) and runner in {"npx", "uvx", "pipx"}:
             candidates = [a for a in args if isinstance(a, str) and not a.startswith("-")]
             if not candidates or any(
-                not re.fullmatch(r"(?:@[\w.-]+/)?[\w.-]+(?:@|==)\d+\.\d+\.\d+(?:[-+][\w.-]+)?", a) for a in candidates
+                not re.fullmatch(r"(?:@[\w.-]+/)?[\w.-]+(?:@|==)\d+\.\d+\.\d+(?:[-+][\w.-]+)?", a)
+                for a in candidates
             ):
                 add(
                     "TR04",
@@ -78,6 +79,7 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
                     "A package runner may resolve mutable software.",
                     "Pin reviewed versions and verify package integrity.",
                 )
+
     def broad(value: Any) -> bool:
         if isinstance(value, bool):
             return value
@@ -102,8 +104,7 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
             "Grant only required per-tool capabilities.",
         )
     if any(
-        server.get(field) is True
-        or (isinstance(server.get(field), list) and bool(server[field]))
+        server.get(field) is True or (isinstance(server.get(field), list) and bool(server[field]))
         for field in ("autoApprove", "alwaysAllow")
     ):
         add(

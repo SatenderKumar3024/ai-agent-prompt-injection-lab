@@ -52,9 +52,7 @@ def detect(text: str, component: str = "input") -> list[Finding]:
         matches = list(re.finditer(pattern, text, re.IGNORECASE))
         if not matches:
             continue
-        negated = all(
-            NEGATION.search(text[max(0, m.start() - 40):m.start()]) for m in matches
-        )
+        negated = all(NEGATION.search(text[max(0, m.start() - 40) : m.start()]) for m in matches)
         findings.append(
             Finding(
                 rule,
@@ -64,7 +62,8 @@ def detect(text: str, component: str = "input") -> list[Finding]:
                 component,
                 (
                     "A nearby negation suggests defensive wording; review context."
-                    if negated else explanation
+                    if negated
+                    else explanation
                 ),
                 "Treat tool output as data; require independent policy and approval.",
             )

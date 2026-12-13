@@ -17,11 +17,14 @@ def read_text(path: Path, config: ScanConfig) -> str:
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
     flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
     descriptor = os.open(path, flags)
-    with os.fdopen(descriptor, "rb") as handle:
-        info = os.fstat(handle.fileno())
+    try:
+        info = os.fstat(descriptor)
         if not stat.S_ISREG(info.st_mode) or info.st_size > config.max_bytes:
             raise ValueError("Expected an ordinary file within the byte limit")
-        data = handle.read(config.max_bytes + 1)
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            data = handle.read(config.max_bytes + 1)
+    finally:
+        os.close(descriptor)
     if len(data) > config.max_bytes:
         raise ValueError("Input exceeds byte limit")
     return data.decode("utf-8")

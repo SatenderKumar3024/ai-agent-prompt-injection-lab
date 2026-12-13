@@ -6,9 +6,21 @@ from urllib.parse import urlsplit
 ROOT_FIELDS = frozenset({"mcpServers", "servers", "synthetic", "$schema"})
 SERVER_FIELDS = frozenset(
     {
-        "command", "args", "env", "url", "headers", "type", "transport",
-        "permissions", "autoApprove", "alwaysAllow", "description", "disabled",
-        "cwd", "timeout", "name",
+        "command",
+        "args",
+        "env",
+        "url",
+        "headers",
+        "type",
+        "transport",
+        "permissions",
+        "autoApprove",
+        "alwaysAllow",
+        "description",
+        "disabled",
+        "cwd",
+        "timeout",
+        "name",
     }
 )
 
@@ -82,9 +94,7 @@ def validate_config(data: Any) -> dict[str, Any]:
             if field in server and not isinstance(server[field], str):
                 raise ValueError("Invalid metadata")
         for field in ("autoApprove", "alwaysAllow"):
-            if field in server and not (
-                isinstance(server[field], bool) or _strings(server[field])
-            ):
+            if field in server and not (isinstance(server[field], bool) or _strings(server[field])):
                 raise ValueError("Invalid approval declaration")
         if "permissions" in server and not _permissions(server["permissions"]):
             raise ValueError("Invalid permission declaration")
