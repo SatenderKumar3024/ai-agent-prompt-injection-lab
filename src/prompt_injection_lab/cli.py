@@ -18,8 +18,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--trusted-command", action="append", default=[])
     parser.add_argument("--fail-on", choices=[s.value for s in Severity], default="high")
     args = parser.parse_args(argv)
-    cfg = ScanConfig(trusted_hosts=frozenset(h.lower() for h in args.trusted_host),
-                     trusted_commands=frozenset(args.trusted_command))
+    cfg = ScanConfig(
+        trusted_hosts=frozenset(h.lower() for h in args.trusted_host),
+        trusted_commands=frozenset(args.trusted_command),
+    )
     try:
         scanner = mcp_config_scanner if args.kind == "mcp" else prompt_surface_scanner
         findings = scanner.scan_file(args.path, cfg)

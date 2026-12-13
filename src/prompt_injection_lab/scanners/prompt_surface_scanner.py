@@ -47,6 +47,7 @@ def scan_json(value: Any, config: ScanConfig) -> list[Finding]:
     for item, component in walk(value, config):
         if isinstance(item, str):
             findings.extend(scan_text(item, component))
+
     def assignments(node: Any) -> None:
         if isinstance(node, dict):
             for k, v in node.items():
@@ -57,6 +58,7 @@ def scan_json(value: Any, config: ScanConfig) -> list[Finding]:
         elif isinstance(node, list):
             for v in node:
                 assignments(v)
+
     assignments(value)
     return list(dict.fromkeys(findings))
 
