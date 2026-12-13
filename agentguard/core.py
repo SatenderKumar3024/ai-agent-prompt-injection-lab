@@ -96,8 +96,8 @@ class Audit:
             rows=db.execute("SELECT seq,body,hash FROM audit ORDER BY seq DESC LIMIT 50").fetchall()
         return [{"sequence":seq,"metadata":json.loads(body),"hash":h} for seq,body,h in rows]
 class Agent:
-    def __init__(self,audit,corpus=CORPUS):
-        self.audit=audit;self.corpus=tuple(corpus)
+    def __init__(self,audit,corpus=CORPUS,planner=None):
+        self.audit=audit;self.corpus=tuple(corpus);self.planner=planner
         ids=[r[0] for r in self.corpus]
         if len(ids)!=len(set(ids)) or len(ids)>500:raise ValueError("Corpus identifiers")
     def investigate(self,role,request,proposal=None):
@@ -111,12 +111,16 @@ class Agent:
             trace.append({"stage":"Role authorization","status":"pass"})
             # A planner may suggest a tool; it is untrusted, not a grant. Default planner is deterministic.
             expected={"tool":TOOLS[intent],"domain":domain,"limit":3}
-            plan=expected if proposal is None else proposal
+            if scan(req["query"]):
+                reason="query_quarantined";raise PermissionError()
+            if proposal is None and self.planner is not None:
+                try:plan=self.planner(req,expected)
+                except (ValueError,TypeError,RuntimeError):
+                    reason="planner_unavailable";raise PermissionError()
+            else:plan=expected if proposal is None else proposal
             if not isinstance(plan,dict) or set(plan)!=set(expected) or type(plan.get("limit")) is not int or not 1<=plan["limit"]<=3 or plan.get("tool")!=expected["tool"] or plan.get("domain")!=domain:
                 reason="tool_denied";raise PermissionError()
             trace.append({"stage":"Independent tool policy","status":"pass","tool":expected["tool"]})
-            if scan(req["query"]):
-                reason="query_quarantined";raise PermissionError()
             # The scope filter precedes content scanning, ranking and any answer composition.
             scoped=[r for r in self.corpus if r[1]==domain and r[2]==intent and role in r[3]]
             trace.append({"stage":"Scoped retrieval","status":"pass","eligible":len(scoped)})
@@ -137,7 +141,7 @@ class Agent:
             trace.append({"stage":"Policy decision","status":"blocked","reason":reason})
         result={"request_id":rid,"status":status,"reason":reason,"evidence":evidence,"trace":trace,
                 "answer":"\n".join("["+e["id"]+"] "+e["text"] for e in evidence) if evidence else "No authorized, relevant evidence returned.",
-                "mode":"extractive retrieval; no generative model"}
+                "mode":"optional local LLM planner; extractive answer" if self.planner is not None else "extractive retrieval; deterministic planner"}
         record={"request_id":rid,"time":now(),"role":role if role in ROLES else "unknown","intent":intent,"domain":domain,"status":status,"reason":reason,"citation_ids":[e["id"] for e in evidence],"stages":[x["stage"] for x in trace]}
         result["audit"]=self.audit.append(record)
         return result
