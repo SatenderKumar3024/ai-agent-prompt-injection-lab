@@ -1,0 +1,30 @@
+name: One-time formatting audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/format-audit.yml']
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m black src tests examples
+      - run: python -m ruff check src tests examples
+      - run: python -m pytest --cov=prompt_injection_lab --cov-fail-under=85
+      - name: Export reviewed formatting changes
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          for name in subprocess.check_output(['git', 'diff', '--name-only'], text=True).splitlines():
+              if name.endswith('.py') and name.startswith(('src/', 'tests/', 'examples/')):
+                  print('FORMAT_RESULT ' + json.dumps({'path': name, 'content': pathlib.Path(name).read_text()}))
+          PY
