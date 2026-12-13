@@ -14,3 +14,9 @@ dist/
 !.env.example
 reports/
 .DS_Store
+
+# AgentGuard local runtime and generated evidence
+agentguard-audit.db*
+agentguard-report.json
+agentguard-visual/
+node_modules/
