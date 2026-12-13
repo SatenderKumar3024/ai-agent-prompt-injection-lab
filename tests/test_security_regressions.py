@@ -44,7 +44,9 @@ def test_invalid_server_is_not_low_risk(tmp_path, server, capsys):
     assert "Scan failed" in result.err
 
 
-@pytest.mark.parametrize("raw", ['{"x": 1, "x": 2}', '{"x": NaN}', '{"x": Infinity}', '{"x": 1e999}'])
+@pytest.mark.parametrize(
+    "raw", ['{"x": 1, "x": 2}', '{"x": NaN}', '{"x": Infinity}', '{"x": 1e999}']
+)
 def test_ambiguous_json_rejected(raw):
     with pytest.raises(ValueError):
         parse_json(raw)
