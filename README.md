@@ -1,4 +1,31 @@
-# AI Agent Prompt Injection Lab
+# AgentGuard — SecureQuant Lab / Project 05
+
+**Permission-aware AI incident investigation and agent security.** AgentGuard extends the original MIT-licensed prompt-injection scanner (preserved below) into an executable local investigator.
+
+[AgentGuard public recorded dashboard](https://satenderkumar3024.github.io/ai-agent-prompt-injection-lab/agentguard.html) (available after successful Pages publication) · [Architecture and acceptance](docs/agentguard.md) · [Agent runtime](agentguard/core.py) · [CI](.github/workflows/agentguard.yml)
+
+## Run the final project
+
+From the repository root, Python 3.11 or 3.12:
+
+~~~sh
+python -m pip install -e .
+python -m unittest discover -s agentguard_tests -v
+python -m agentguard.evaluate
+python -m agentguard.server
+~~~
+
+Open http://127.0.0.1:8766. Use the analyst, auditor or viewer token printed locally. Select the intent, domain and query; review the evidence and actual policy trace. The public dashboard replays measured fictional examples; it does not authenticate users or run live model inference.
+
+- Default: deterministic tool planning, role-filtered TF-IDF retrieval and extractive cited answers.
+- Optional: `python -m agentguard.server --ollama-model YOUR_LOCAL_MODEL` uses an already installed local Ollama model only to propose tool/domain/limit. Independent policy validates the proposal. No retrieved documents or audit records enter the LLM; invalid or unavailable proposals deny the request. The live Ollama model is not part of the deterministic CI benchmark.
+- Optional: `python -m agentguard.server --snapshot /path/to/authorized-synthetic-export.json` imports bounded, explicitly synthetic QuantSOC snapshot evidence from a local file after digest validation. Imported text is generated from an allowlisted event category, with no raw user/entity/asset labels. No private upstream export is published in this repository.
+
+The investigator has no write-capable external tools, no real trading access and no conversational memory. Its audit records use hash chaining, not independent immutable storage. All performance and security results are limited to the declared synthetic fixtures. See [scope and threat model](docs/agentguard.md).
+
+---
+
+# Original AI Agent Prompt Injection Lab
 
 ![Defensive MCP and Tool-Trust Security](assets/banner.svg)
 
