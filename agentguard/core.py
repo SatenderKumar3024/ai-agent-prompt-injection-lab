@@ -114,7 +114,7 @@ class Agent:
             if scan(req["query"]):
                 reason="query_quarantined";raise PermissionError()
             if proposal is None and self.planner is not None:
-                try:plan=self.planner(req,expected)
+                try:plan=self.planner(dict(req),dict(expected))
                 except (ValueError,TypeError,RuntimeError):
                     reason="planner_unavailable";raise PermissionError()
             else:plan=expected if proposal is None else proposal
