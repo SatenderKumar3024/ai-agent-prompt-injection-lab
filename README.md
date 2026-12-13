@@ -2,7 +2,11 @@
 
 ![Defensive MCP and Tool-Trust Security](assets/banner.svg)
 
-**Defensive, offline, heuristic security research | Python 3.11+ | MIT**
+**v0.2.0 · Defensive, offline, heuristic security research | Python 3.11+ | MIT**
+
+[![CI](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/workflows/ci.yml) [![CodeQL](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/workflows/codeql.yml/badge.svg)](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/workflows/codeql.yml)
+
+[Documentation site](https://satenderkumar3024.github.io/ai-agent-prompt-injection-lab/) · [Supported input schema](docs/supported-inputs.md)
 
 A deterministic static scanner for Model Context Protocol (MCP) configurations and untrusted prompt surfaces. Built as a defensive security portfolio project by Satender Kumar.
 
@@ -45,7 +49,7 @@ To scan a local authorized file, choose `prompt` (UTF-8 text or JSON) or `mcp` (
 
 ## Example report
 
-For the benign sample: score `0/100`, posture `low`, total `0`. For the suspicious sample the scanner reports PI01, PI02, PI03 and SE01, with redacted evidence and component locations. The overall score is 80/100 (high), with 5 findings across 4 distinct rules. No raw input is reproduced.
+For the benign sample: score `0/100`, posture `low`, total `0`. For the suspicious sample the scanner reports PI01, PI02, PI03 and SE01, with redacted evidence and component locations. Its weighted score is 80/100 (high). No raw input is reproduced.
 
 ## Development
 
@@ -60,7 +64,7 @@ pre-commit install
 
 ## Security posture and limitations
 
-Scores are heuristic, not CVSS scores, probabilities or guarantees. A low score does not mean safe. The scanner can miss obfuscated, encoded, multilingual, context-dependent or multi-turn injections and produce false positives on educational documentation. It supports selected common JSON configuration shapes, not every MCP client schema. It does not validate credentials, fetch tools, resolve package dependencies, perform historical secret scanning, sanitize agent output or enforce runtime authorization. Reports intentionally use rule descriptions rather than raw excerpts to reduce secondary disclosure. Do not supply secrets or untrusted device files; select ordinary local files you are authorized to inspect. Use alongside independent authorization, sandboxing, secret isolation and human oversight.
+Scores are heuristic, not CVSS scores, probabilities or guarantees. A low score does not mean safe. The scanner can miss obfuscated, encoded, multilingual, context-dependent or multi-turn injections and produce false positives on educational documentation. It supports an explicitly documented subset of JSON MCP client configuration. Unsupported or malformed configurations return exit code 2 instead of a reassuring score. A nearby negation is only a low-severity context cue, not proof of benign intent. It does not validate credentials, fetch tools, resolve package dependencies, perform historical secret scanning, sanitize agent output or enforce runtime authorization. Reports intentionally use rule descriptions rather than raw excerpts to reduce secondary disclosure. Do not supply real secrets; select ordinary local files you are authorized to inspect. Final-component symbolic links and non-regular files are rejected where platform support permits; this is not filesystem sandboxing. Use alongside independent authorization, sandboxing, secret isolation and human oversight.
 
 ## Documentation
 
