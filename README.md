@@ -1,2 +1,74 @@
-# ai-agent-prompt-injection-lab
-Defensive AI security lab for MCP prompt injection, tool trust, heuristic detection, risk scoring and hardening.
+# AI Agent Prompt Injection Lab
+
+![Defensive MCP and Tool-Trust Security](assets/banner.svg)
+
+**Defensive, offline, heuristic security research | Python 3.11+ | MIT**
+
+A deterministic static scanner for Model Context Protocol (MCP) configurations and untrusted prompt surfaces. Built as a defensive security portfolio project by Satender Kumar.
+
+## Why this matters
+
+Indirect prompt injection occurs when an agent interprets instructions embedded in external content as authoritative. Tool metadata and responses are data, not permission to override the user's intent. The risk increases when an agent has access to sensitive information or consequential tools.
+
+This lab is anchored in [CVE-2026-13341](https://nvd.nist.gov/vuln/detail/CVE-2026-13341), a Kong Konnect MCP issue published July 3, 2026. Kong assigned CVSS 3.1 **7.4 High**; affected versions precede 1.0.0. The lab does not reproduce the vulnerability or target Kong systems. See the [case study](docs/cve-2026-13341-case-study.md).
+
+## Capabilities
+
+- Detect imperative instruction overrides, secret solicitation, concealment, policy bypass and external transfer requests.
+- Flag sensitive references and possible credential assignments without copying values into reports.
+- Inspect JSON MCP configurations for unapproved sources, broad permissions, automatic approval, shell execution surfaces and mutable package versions.
+- Generate deterministic JSON or Markdown with stable rule identifiers, index-based component locations and remediation guidance.
+- Use bounded, offline input processing; no agent, server, network client or command execution.
+
+## Architecture
+
+![Static scanner architecture](assets/architecture-diagram.svg)
+
+Input -> bounded reader -> JSON or text scanner -> deterministic rules -> deduplication and weighted scoring -> redacted reports.
+
+## Quick start
+
+```sh
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+prompt-injection-lab prompt src/prompt_injection_lab/samples/benign_tool_response.json
+prompt-injection-lab prompt src/prompt_injection_lab/samples/suspicious_tool_response.json --format markdown
+prompt-injection-lab mcp src/prompt_injection_lab/samples/unsafe_mcp_config.json --format json
+```
+
+The last two commands intentionally return a nonzero finding status. All fixtures are inert and synthetic. No endpoint is contacted.
+
+To scan a local authorized file, choose `prompt` (UTF-8 text or JSON) or `mcp` (JSON with `mcpServers` or `servers`). Explicitly approve reviewed HTTPS hosts with `--trusted-host` and local executables with `--trusted-command`. Approval is an input to this scanner, not a trust guarantee. Default threshold is `high`; `--fail-on medium` changes the threshold. Exit status: 0 below threshold, 1 findings meet threshold, 2 input error.
+
+## Example report
+
+For the benign sample: score `0/100`, posture `low`, total `0`. For the suspicious sample the scanner reports PI01, PI02, PI03 and SE01, with redacted evidence and component locations. The overall score is 80/100 (high), with 5 findings across 4 distinct rules. No raw input is reproduced.
+
+## Development
+
+```sh
+python -m pip install -e '.[dev]'
+make format
+make check
+pre-commit install
+```
+
+`make check` runs Ruff, Black, and pytest with statement coverage. Workflows are supplied for CI, CodeQL, dependency review, tagged releases and Pages; execution requires GitHub setup. Runtime has no third-party Python packages. Developer dependencies use bounded ranges, not a fully hashed lockfile.
+
+## Security posture and limitations
+
+Scores are heuristic, not CVSS scores, probabilities or guarantees. A low score does not mean safe. The scanner can miss obfuscated, encoded, multilingual, context-dependent or multi-turn injections and produce false positives on educational documentation. It supports selected common JSON configuration shapes, not every MCP client schema. It does not validate credentials, fetch tools, resolve package dependencies, perform historical secret scanning, sanitize agent output or enforce runtime authorization. Reports intentionally use rule descriptions rather than raw excerpts to reduce secondary disclosure. Do not supply secrets or untrusted device files; select ordinary local files you are authorized to inspect. Use alongside independent authorization, sandboxing, secret isolation and human oversight.
+
+## Documentation
+
+- [Threat model](docs/threat-model.md)
+- [Architecture and scoring](docs/architecture.md)
+- [CVE case study](docs/cve-2026-13341-case-study.md)
+- [MCP hardening checklist](docs/mcp-hardening-checklist.md)
+- [Safe simulation policy](docs/safe-simulation-policy.md)
+- [Research references](docs/references.md)
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

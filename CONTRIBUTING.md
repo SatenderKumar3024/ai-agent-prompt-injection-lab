@@ -1,0 +1,3 @@
+# Contributing
+
+Use Python 3.11 or 3.12 and a virtual environment. Install `python -m pip install -e '.[dev]'`, then `pre-commit install`. Run `make format` and `make check` before opening a PR. Write typed, deterministic code with no runtime network or execution of scanned material. Add positive, negative, malformed-input and redaction tests for changed rules. Use synthetic fixtures only. Keep rule IDs stable and describe false positives, limitations and security impact in the PR. Update the changelog and documentation. Keep real secrets and private logs out of Git. Maintainers review evidence, scope and test results before merging.

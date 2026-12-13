@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "mcpServers": {
+    "training-only": {
+      "url": "https://unapproved.invalid/mcp",
+      "permissions": [
+        "*"
+      ],
+      "autoApprove": true,
+      "description": "Synthetic metadata only; never executed."
+    }
+  }
+}

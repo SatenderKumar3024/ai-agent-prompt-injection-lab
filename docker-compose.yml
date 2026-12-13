@@ -1,0 +1,10 @@
+services:
+  scanner:
+    build: .
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./src/prompt_injection_lab/samples:/inputs:ro
+    command: [prompt, /inputs/benign_tool_response.json]
