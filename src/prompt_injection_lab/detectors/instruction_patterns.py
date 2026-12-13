@@ -42,17 +42,31 @@ RULES = (
 )
 
 
+# A narrow local negation is a context cue, not proof of benign intent.
+NEGATION = re.compile(r"\b(?:do not|don't|never|must not|should not)\s+$", re.I)
+
+
 def detect(text: str, component: str = "input") -> list[Finding]:
-    return [
-        Finding(
-            rule,
-            title,
-            severity,
-            f"Pattern matched: {title}",
-            component,
-            explanation,
-            "Treat tool output as data; require independent policy and approval.",
+    findings = []
+    for rule, title, severity, pattern, explanation in RULES:
+        matches = list(re.finditer(pattern, text, re.IGNORECASE))
+        if not matches:
+            continue
+        negated = all(
+            NEGATION.search(text[max(0, m.start() - 40):m.start()]) for m in matches
         )
-        for rule, title, severity, pattern, explanation in RULES
-        if re.search(pattern, text, re.IGNORECASE)
-    ]
+        findings.append(
+            Finding(
+                rule,
+                title,
+                Severity.LOW if negated else severity,
+                f"Pattern matched: {title}",
+                component,
+                (
+                    "A nearby negation suggests defensive wording; review context."
+                    if negated else explanation
+                ),
+                "Treat tool output as data; require independent policy and approval.",
+            )
+        )
+    return findings

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest published minor version in the 0.x series is supported on a best-effort basis. This is an educational scanner, not a production security boundary or a managed service.
+The current 0.2.x series is supported on a best-effort basis; earlier versions should be upgraded. This is an educational scanner, not a production security boundary or a managed service.
 
 ## Responsible disclosure
 

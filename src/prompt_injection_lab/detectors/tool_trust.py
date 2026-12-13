@@ -32,6 +32,7 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
                 and host in config.trusted_hosts
                 and not parsed.username
                 and not parsed.password
+                and parsed.port in (None, 443)
             )
         except ValueError:
             trusted = False
@@ -64,10 +65,11 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
                 "A shell or shell syntax is configured.",
                 "Use a fixed executable and constrained arguments in a sandbox.",
             )
-        if isinstance(args, list) and command.rsplit("/", 1)[-1] in {"npx", "uvx", "pipx"}:
+        runner = re.split(r"[/\\]", command)[-1].lower().removesuffix(".exe")
+        if isinstance(args, list) and runner in {"npx", "uvx", "pipx"}:
             candidates = [a for a in args if isinstance(a, str) and not a.startswith("-")]
             if not candidates or any(
-                not re.search(r"(?:@|==)\d+\.\d+(?:\.\d+)?(?:$|[-+])", a) for a in candidates
+                not re.fullmatch(r"(?:@[\w.-]+/)?[\w.-]+(?:@|==)\d+\.\d+\.\d+(?:[-+][\w.-]+)?", a) for a in candidates
             ):
                 add(
                     "TR04",
@@ -76,17 +78,22 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
                     "A package runner may resolve mutable software.",
                     "Pin reviewed versions and verify package integrity.",
                 )
-    permissions = server.get("permissions", [])
-    values = (
-        [permissions]
-        if isinstance(permissions, str)
-        else permissions if isinstance(permissions, list) else []
-    )
-    if any(
-        isinstance(v, str)
-        and (v.lower() in {"*", "all", "admin", "read_write", "write"} or "*" in v)
-        for v in values
-    ):
+    def broad(value: Any) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.lower() in {"*", "all", "admin", "read_write", "write"} or "*" in value
+        if isinstance(value, list):
+            return any(broad(v) for v in value)
+        if isinstance(value, dict):
+            return any(
+                (broad(key) and val not in (False, None, "", [], {}))
+                or (not isinstance(val, bool) and broad(val))
+                for key, val in value.items()
+            )
+        return False
+
+    if broad(server.get("permissions", [])):
         add(
             "TR05",
             "Broad permission declaration",
@@ -94,12 +101,16 @@ def detect(server: dict[str, Any], component: str, config: ScanConfig) -> list[F
             "A broad or wildcard permission is declared.",
             "Grant only required per-tool capabilities.",
         )
-    if server.get("autoApprove") is True or server.get("autoApprove") == ["*"]:
+    if any(
+        server.get(field) is True
+        or (isinstance(server.get(field), list) and bool(server[field]))
+        for field in ("autoApprove", "alwaysAllow")
+    ):
         add(
             "TR06",
             "Automatic approval",
             Severity.HIGH,
-            "The configuration declares broad automatic approval.",
-            "Require human approval for consequential operations.",
+            "One or more tools can be approved automatically.",
+            "Require independent human approval for consequential operations.",
         )
     return findings
