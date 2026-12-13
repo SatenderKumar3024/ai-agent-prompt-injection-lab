@@ -10,8 +10,8 @@ from .core import Agent, Audit, ROLES, canonical
 from .evaluate import evaluate
 
 ROOT=Path(__file__).resolve().parents[1]
-def serve(port,path,tokens,corpus=None):
-    audit=Audit(path);agent=Agent(audit) if corpus is None else Agent(audit,corpus)
+def serve(port,path,tokens,corpus=None,planner=None):
+    audit=Audit(path);agent=Agent(audit,planner=planner) if corpus is None else Agent(audit,corpus,planner=planner)
     page=(ROOT/"docs/agentguard.html").read_bytes()
     report=evaluate()
     # Public reports use separately evaluated fictional cases, not operator history.
@@ -68,11 +68,12 @@ def serve(port,path,tokens,corpus=None):
         print(f"AgentGuard local lab: http://127.0.0.1:{server.server_port}",flush=True)
         server.serve_forever()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8766);p.add_argument("--db",type=Path,default=Path("agentguard-audit.db"));p.add_argument("--snapshot",type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8766);p.add_argument("--db",type=Path,default=Path("agentguard-audit.db"));p.add_argument("--snapshot",type=Path);p.add_argument("--ollama-model");args=p.parse_args()
     tokens={r:os.environ.get("AGENTGUARD_"+r.upper()+"_TOKEN") or secrets.token_urlsafe(32) for r in ROLES}
     if len(set(tokens.values()))!=3 or any(len(v)<24 for v in tokens.values()):raise SystemExit("Distinct tokens >=24 characters required")
     for r,v in tokens.items():
         if "AGENTGUARD_"+r.upper()+"_TOKEN" not in os.environ:print(f"Local {r} token: {v}",flush=True)
     from .adapter import load_snapshot
-    serve(args.port,args.db,tokens,load_snapshot(args.snapshot) if args.snapshot else None)
+    from .planner import OllamaPlanner
+    serve(args.port,args.db,tokens,load_snapshot(args.snapshot) if args.snapshot else None,OllamaPlanner(args.ollama_model) if args.ollama_model else None)
 if __name__=="__main__":main()
