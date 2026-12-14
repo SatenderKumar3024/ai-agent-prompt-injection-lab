@@ -2,7 +2,7 @@
 
 **Permission-aware AI incident investigation and agent security.** AgentGuard extends the original MIT-licensed prompt-injection scanner (preserved below) into an executable local investigator.
 
-[AgentGuard public recorded dashboard](https://satenderkumar3024.github.io/ai-agent-prompt-injection-lab/agentguard.html) (available after successful Pages publication) · [Architecture and acceptance](docs/agentguard.md) · [Agent runtime](agentguard/core.py) · [CI](.github/workflows/agentguard.yml)
+[AgentGuard public recorded dashboard](https://satenderkumar3024.github.io/ai-agent-prompt-injection-lab/agentguard.html) (currently unavailable: Pages returned HTTP 404 at the audit; recovery branch prepared) · [Architecture and acceptance](docs/agentguard.md) · [Agent runtime](agentguard/core.py) · [CI](.github/workflows/agentguard.yml)
 
 ## Run the final project
 
@@ -103,3 +103,13 @@ Scores are heuristic, not CVSS scores, probabilities or guarantees. A low score 
 - [Research references](docs/references.md)
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+
+## Final audit release recovery
+
+The application tests passed; the public investigator route failed HTTP 404 after the Pages deploy job reported “Deployment failed, try again later.” Increasing the action timeout beyond 600,000 ms cannot fix this failure because the action caps it. A retry also failed. The tested website was recovered into the isolated [agentguard-public branch](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/tree/agentguard-public) with original documentation, agentguard.html, agentguard-report.json and release.json. The source revision is a27bc13745ff5d096134e52eb011b1be3d4e21d7. [Recovery workflow](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/runs/49231768795).
+
+To publish: in repository Settings > Pages choose Deploy from a branch, agentguard-public, /(root), Save. Verify both agentguard.html and agentguard-report.json return 200, and confirm release.json matches the promoted source. Do not assert live status until verified. Public data remains recorded synthetic acceptance examples, never private QuantSOC snapshots. For future static promotions, preserve original documentation and verify every generated file. The previous action-based deployment requires adjustment after branch-based hosting is confirmed.
+
+Verified default benchmark: 24/24 fixed acceptance cases, 12/12 legitimate tasks, 0/11 negative cases returning unauthorized evidence, 9/9 runtime tests and 44/44 original scanner tests. The 94.08% scanner line coverage is not AgentGuard runtime coverage. [Runtime and visual CI](https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions/runs/49159571014).
+
+Configuration: AGENTGUARD_ANALYST_TOKEN, AGENTGUARD_AUDITOR_TOKEN, AGENTGUARD_VIEWER_TOKEN (distinct high-entropy local tokens at least 24 characters), --db, --port, --snapshot, --ollama-model. Do not publish tokens or private snapshots. Roadmap: verify public branch publication, independent live-model evaluation and maintain the pinned local synthetic integration contract.
