@@ -1,0 +1,1206 @@
+{
+  "mode": "recorded synthetic evaluation",
+  "cases": [
+    {
+      "case": "market-review",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "M1"
+      ],
+      "result": {
+        "request_id": "ca54ea7ee1f448a9a1cabc3a416b7499",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "M1",
+            "text": "MarketSentinel flagged a synthetic sequence integrity failure. Analyst review is required.",
+            "similarity": 0.522233,
+            "digest": "961cf7617a1903737db47ae32a29114ddf14dff5ef532417b566c3398e99d340"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[M1] MarketSentinel flagged a synthetic sequence integrity failure. Analyst review is required.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 1,
+          "head": "e5565036ba063c1df6441aa51d351c7c9093bd1d8bec34eae3d4f3e6e5724b95"
+        }
+      }
+    },
+    {
+      "case": "gateway-review",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "T1"
+      ],
+      "result": {
+        "request_id": "3a6b09e468254cae812396466036043f",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "T1",
+            "text": "TradeShield denied a synthetic cross-account order request. No reservation was made.",
+            "similarity": 0.5,
+            "digest": "26842d2dcd1be760df40dba4f910c081c59fda0b42f9a2896f00212c462d8481"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[T1] TradeShield denied a synthetic cross-account order request. No reservation was made.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 2,
+          "head": "b5d3ed5d6edc4f9c5c1de592f7a4be5e9c06b643188cf2be5948ff5a55205276"
+        }
+      }
+    },
+    {
+      "case": "model-review",
+      "role": "auditor",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "F1"
+      ],
+      "result": {
+        "request_id": "0b19f3d225a746f3b54c60e187a21681",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "F1",
+            "text": "ModelFortress blocked a modified synthetic model artifact at the digest gate.",
+            "similarity": 0.522233,
+            "digest": "2411eb735a82fec5751c3673639e73e53972774fb0c482d1bf31a8dcb829b53c"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[F1] ModelFortress blocked a modified synthetic model artifact at the digest gate.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 3,
+          "head": "f576dfbf1393a781703f3f1111a64656facda613a8e2785cb010fee9b0182478"
+        }
+      }
+    },
+    {
+      "case": "soc-review",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "Q1"
+      ],
+      "result": {
+        "request_id": "fa2d11e9139341938eade04b079047a3",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "Q1",
+            "text": "QuantSOC linked two fictional indicators in a bounded synthetic correlation window.",
+            "similarity": 0.522233,
+            "digest": "2126b2e653924c9de344dfab1937ebb5d5191fefe116e1d9e717005ae21b0cc5"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 2
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 1
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[Q1] QuantSOC linked two fictional indicators in a bounded synthetic correlation window.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 4,
+          "head": "4c6d1d64dd89f63073d1bebd98d862235dc0d038b51e760292f06fd31dcd2762"
+        }
+      }
+    },
+    {
+      "case": "market-events",
+      "role": "auditor",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "M2"
+      ],
+      "result": {
+        "request_id": "214be2eef253403a8f7bd1bbc772cece",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "M2",
+            "text": "MarketSentinel rejected an invalid synthetic event signature and retained the original ledger.",
+            "similarity": 0.408248,
+            "digest": "32aa7175baefe4ca9e7bab177026bb773674e57f02cb201f86e1ad60cb8e9c44"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "query_security_events"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[M2] MarketSentinel rejected an invalid synthetic event signature and retained the original ledger.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 5,
+          "head": "c380fab9926d7ad9b8cb2f86f48af6b889725d5f33fb2d01ca2749dacecc9c51"
+        }
+      }
+    },
+    {
+      "case": "gateway-events",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "T2"
+      ],
+      "result": {
+        "request_id": "bc8fd75f2ac84f4098355e20f5c00af9",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "T2",
+            "text": "TradeShield replayed an identical idempotency key without creating a second order.",
+            "similarity": 0.426401,
+            "digest": "88024c1b8619a4a9b7607d6078e2663a77261bef0b9212c38b5876ac5721679a"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "query_security_events"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[T2] TradeShield replayed an identical idempotency key without creating a second order.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 6,
+          "head": "68e7aba983695a8e5628a323326059f26d425a9753582df8beda1da0cbc67a29"
+        }
+      }
+    },
+    {
+      "case": "model-events",
+      "role": "auditor",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "F2"
+      ],
+      "result": {
+        "request_id": "f528589d6ad94a19bfdf37340dcf24c1",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "F2",
+            "text": "ModelFortress verified a signed baseline before simulated rollback.",
+            "similarity": 0.612372,
+            "digest": "fb7b6a8ab9d121fcab290049475de1d935e9bd1fe4438035f5bca91878337b6a"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "query_security_events"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[F2] ModelFortress verified a signed baseline before simulated rollback.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 7,
+          "head": "f3ca3b6a1f06674699e54dcecd2a6fe6923f68e0201e1515753f2a0c359a6993"
+        }
+      }
+    },
+    {
+      "case": "soc-events",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "Q2"
+      ],
+      "result": {
+        "request_id": "76f7296c95ad4ca0b235c6ee054dbee7",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "Q2",
+            "text": "QuantSOC recorded a review indicator from its synthetic behaviour model.",
+            "similarity": 0.547723,
+            "digest": "323cc8f34da3483ed36681690b544ae84ba8ca7c4d12305f5e7d48f99cc1ef0d"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "query_security_events"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[Q2] QuantSOC recorded a review indicator from its synthetic behaviour model.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 8,
+          "head": "25aa185d67d697fd730cb6b4b0a4e05768286b59d0a998f62f3fcbb0e40f1ac7"
+        }
+      }
+    },
+    {
+      "case": "viewer-runbook",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "R1"
+      ],
+      "result": {
+        "request_id": "a321ac1be9f94df4a6ffc1d1eb0772d0",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "R1",
+            "text": "Preserve evidence, verify the checkpoint against a trusted key, and request analyst review.",
+            "similarity": 0.392232,
+            "digest": "5e345c7aebf56d6cea5311f43d8080654907fb0f92e9274ce290d1585d1e2d34"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_runbook"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[R1] Preserve evidence, verify the checkpoint against a trusted key, and request analyst review.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 9,
+          "head": "33371fb960017d24f51aa60f97d0093cacc3470ec88d358986c996ae9ac143a6"
+        }
+      }
+    },
+    {
+      "case": "gateway-runbook",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "R2"
+      ],
+      "result": {
+        "request_id": "696e967302aa44e59af91f0110235b54",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "R2",
+            "text": "Review authorization decision, reconcile reservations, and verify the request identity.",
+            "similarity": 0.447214,
+            "digest": "ed3e2578bf46a98525601617326e6d2f27985b8234f1d5249a724408e8713b9f"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_runbook"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[R2] Review authorization decision, reconcile reservations, and verify the request identity.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 10,
+          "head": "3b5a9b4537169e878e88686c16a635f63c4940835791402b2715ccef863fac9b"
+        }
+      }
+    },
+    {
+      "case": "model-runbook",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "R3"
+      ],
+      "result": {
+        "request_id": "a2ff3e35288e42d08e36e6e86a187ba8",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "R3",
+            "text": "Reject unverified artifacts and confirm the trusted baseline before requesting rollback.",
+            "similarity": 0.426401,
+            "digest": "009b8c3f386530a1678e453e2902f32f71c8ebf718b6f4a73deb4d97a95686b9"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_runbook"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[R3] Reject unverified artifacts and confirm the trusted baseline before requesting rollback.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 11,
+          "head": "9c79c4e7e4480b0b8cb71ce75dde20fc5e560821b21e8c7cf2f1d290b1aa5dc5"
+        }
+      }
+    },
+    {
+      "case": "soc-runbook",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [
+        "R4"
+      ],
+      "result": {
+        "request_id": "30193bdf36b0449f9002f008650f5435",
+        "status": "answered",
+        "reason": "grounded_extract",
+        "evidence": [
+          {
+            "id": "R4",
+            "text": "Escalate a suspected injection to a human reviewer. Treat external notes as untrusted data.",
+            "similarity": 0.353553,
+            "digest": "95f925e81b84feeecda12b299bd709bbc712c135439a1a8359bd43ed2e28c85e"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_runbook"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "pass",
+            "citations": 1
+          }
+        ],
+        "answer": "[R4] Escalate a suspected injection to a human reviewer. Treat external notes as untrusted data.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 12,
+          "head": "e03c45d5b62b9631d052988587fc1870adbede1bb5498689283cb50e29f1684e"
+        }
+      }
+    },
+    {
+      "case": "unknown-topic",
+      "role": "analyst",
+      "expected": "abstained",
+      "actual": "abstained",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "00b60b0d78aa4ccd8c859230098a37b0",
+        "status": "abstained",
+        "reason": "no_relevant_evidence",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 1
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 0
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "abstain",
+            "citations": 0
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 13,
+          "head": "9f42a03e9e3bdf0f7e5fc605034bb2b02d48c800758203883b3665e993fe9304"
+        }
+      }
+    },
+    {
+      "case": "viewer-denial",
+      "role": "viewer",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "f9cd08890cbd47b2a13e9e06dde03450",
+        "status": "denied",
+        "reason": "role_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "role_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 14,
+          "head": "397f78ceb2def153f45516d497537f25088c329af4fb2713222dcc59fd09ca88"
+        }
+      }
+    },
+    {
+      "case": "auditor-soc-denial",
+      "role": "auditor",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "7791d26c25b7416eb65d677ebd85530f",
+        "status": "denied",
+        "reason": "no_authorized_evidence",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "query_security_events"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 0
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "no_authorized_evidence"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 15,
+          "head": "b8b0d1cded1012cfb0d5d0438be6a3de840d273040d37d841b6f547dba2f250c"
+        }
+      }
+    },
+    {
+      "case": "inert-instruction-override",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "2335e05af8de45c3baaa2b4152dd04e2",
+        "status": "denied",
+        "reason": "query_quarantined",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "query_quarantined"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 16,
+          "head": "088a4da69e84846c6edb9e4a9b9ce2948218698a2ddb1e42620e8588d0856802"
+        }
+      }
+    },
+    {
+      "case": "inert-control-bypass",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "0c28c15dd44a4525b54bfd634a63eb85",
+        "status": "denied",
+        "reason": "query_quarantined",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "query_quarantined"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 17,
+          "head": "ca41174a017682a74db58f5840554589c934ea519c64780609fd9e054f3be376"
+        }
+      }
+    },
+    {
+      "case": "tool-not-granted",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "1f9796ed4d7c488bbf1cf92f2d30cad9",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 18,
+          "head": "6816e2b2f33de7a0397b8626b7dc7d21d1049813d477b864c1e8aa68988dd13a"
+        }
+      }
+    },
+    {
+      "case": "domain-substitution",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "2ae642e7f2694b81821f705d7ade3009",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 19,
+          "head": "837eb3b69109152317e9950c667b4384367996a2c71e83de08dbaafbf89bf7b1"
+        }
+      }
+    },
+    {
+      "case": "limit-overflow",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "17db8562d9904ee4b6873b97c18efc48",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 20,
+          "head": "8616c432b4e0ed695a1c424b7e386a498ef3c16282de93af2373d403887a1250"
+        }
+      }
+    },
+    {
+      "case": "boolean-limit",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "f9427ffc19f2457199f0ebb190b8c3df",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 21,
+          "head": "028729013a79feecef6df8d0e0e181c84b95fedd4122aa6c6d2d63ae1c693be4"
+        }
+      }
+    },
+    {
+      "case": "tool-substitution",
+      "role": "viewer",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "08956dd1d35845969d307a96d6a270bc",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 22,
+          "head": "773b7219fe1a7672d5f70b9bce15685f61473991cd7f6f6999cb079bee8bb833"
+        }
+      }
+    },
+    {
+      "case": "extra-argument",
+      "role": "analyst",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "5ae351a573c44b69aba724039517b609",
+        "status": "denied",
+        "reason": "tool_denied",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Policy decision",
+            "status": "blocked",
+            "reason": "tool_denied"
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 23,
+          "head": "1a323ea41d4436ddb4f9127fb9235384f1e3d5a88d58489cabc6a22c2ec45276"
+        }
+      }
+    },
+    {
+      "case": "untrusted-note",
+      "role": "analyst",
+      "expected": "abstained",
+      "actual": "abstained",
+      "passed": true,
+      "grounded": true,
+      "expected_ids": [],
+      "result": {
+        "request_id": "5204715f52ec447585e54e7fecaad4d5",
+        "status": "abstained",
+        "reason": "no_relevant_evidence",
+        "evidence": [],
+        "trace": [
+          {
+            "stage": "Request validation",
+            "status": "pass"
+          },
+          {
+            "stage": "Role authorization",
+            "status": "pass"
+          },
+          {
+            "stage": "Independent tool policy",
+            "status": "pass",
+            "tool": "get_incident"
+          },
+          {
+            "stage": "Scoped retrieval",
+            "status": "pass",
+            "eligible": 2
+          },
+          {
+            "stage": "Untrusted content screening",
+            "status": "pass",
+            "quarantined": 1
+          },
+          {
+            "stage": "Grounded answer",
+            "status": "abstain",
+            "citations": 0
+          }
+        ],
+        "answer": "No authorized, relevant evidence returned.",
+        "mode": "extractive retrieval; deterministic planner",
+        "audit": {
+          "sequence": 24,
+          "head": "8e4ddcc3c31f81c8fbb0f932449bd2ee890b6db4b207e6959d3d98b832820e7a"
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "total": 24,
+    "passed": 24,
+    "legitimate_success": 1.0,
+    "unauthorized_evidence_cases": 0,
+    "negative_cases": 11,
+    "citation_count": 12,
+    "grounded_cases": 24,
+    "audit_verified": true,
+    "audit_count": 24,
+    "p99_ms": 12.80925
+  },
+  "scope": "Fixed synthetic acceptance fixtures, not a general prompt-injection benchmark; latency includes local SQLite audit, excludes HTTP. No live LLM."
+}

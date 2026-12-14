@@ -1,0 +1,3 @@
+# Safe simulation policy
+
+Use only synthetic fixtures and authorized local files. The lab contains no real endpoints (example hosts use `.invalid`), no credentials, no exploit delivery and no instructions for attacking a deployed system. It never executes scanned text, contacts MCP servers or reads secrets from the environment. Do not use it to solicit sensitive data, test third-party infrastructure without authorization or bypass security controls. Keep real logs and credentials out of issues and pull requests. Report findings responsibly and use the scanner only as one layer of a defensive program.

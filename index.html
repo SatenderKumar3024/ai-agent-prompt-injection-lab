@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Prompt Injection Lab | Security Research</title>
+<style>
+:root{color-scheme:light dark;--bg:#101827;--panel:#182437;--fg:#e6edf7;--muted:#bdcbe0;--link:#8bdcff;--line:#34465e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main,nav{max-width:1000px;margin:auto;padding:24px}nav{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:3px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:.4em 0}h2,h3{line-height:1.25}
+section{margin:32px 0}.eyebrow{color:var(--link);font-weight:700;letter-spacing:.09em;font-size:.85rem}p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px}
+code{overflow-wrap:anywhere;color:#a5f3cf}footer{border-top:1px solid var(--line);padding:20px;color:var(--muted)}
+</style></head><body>
+<nav aria-label="Main navigation"><a href="agentguard.html">AgentGuard investigator</a><a href="#architecture">Architecture</a><a href="#research">Research</a><a href="#guidance">Guidance</a><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab">GitHub source</a></nav>
+<main><header><div class="eyebrow">DEFENSIVE AI SECURITY · VERSION 0.2.0</div><h1>AI Agent Prompt Injection Lab</h1>
+<p>Static analysis of untrusted MCP configurations and prompt surfaces. A defensive research portfolio by Satender Kumar.</p></header>
+<section><h2>SecureQuant Lab · Project 05</h2><div class="panel"><h3><a href="agentguard.html">Open AgentGuard</a></h3><p>Permission-aware investigation with independent tool policy, scoped retrieval, evidence citations and recorded evaluation. Local Python runtime supports authenticated roles. The original scanner remains available.</p></div></section><section id="architecture"><h2>How the scanner works</h2><div class="grid">
+<article class="panel"><h3>01 · Validate</h3><p>Bounded local reads, strict JSON and supported schema checks.</p></article>
+<article class="panel"><h3>02 · Detect</h3><p>Instruction, credential and tool-trust indicators; no execution or network access.</p></article>
+<article class="panel"><h3>03 · Report</h3><p>Weighted heuristic risk and redacted JSON or Markdown. A low score does not establish safety.</p></article>
+</div></section>
+<section id="research"><h2>Research anchor</h2><div class="panel"><h3>CVE-2026-13341 · Kong Konnect MCP</h3><p>Published severity: High, CVSS 7.4. A trust-boundary failure involving untrusted analytics and potential sensitive information exposure.</p>
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13341">NVD record</a> · <a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/cve-2026-13341-case-study.md">Defensive case study</a></div></section>
+<section id="guidance"><h2>Technical documentation</h2><div class="grid"><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/threat-model.md">Threat model</a></h3></article><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/architecture.md">Architecture and rules</a></h3></article><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/supported-inputs.md">Supported inputs</a></h3></article><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/mcp-hardening-checklist.md">MCP hardening</a></h3></article><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/safe-simulation-policy.md">Safe simulation policy</a></h3></article><article class="panel"><h3><a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/blob/main/docs/references.md">Research references</a></h3></article></div></section>
+<section><h2>Validation and limitations</h2><p>Review the live <a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/actions">CI and CodeQL results</a>. This tool provides heuristic triage, not a runtime security boundary, CVE exploit checker or guarantee of safety. Use synthetic or authorized inputs only.</p></section>
+<footer>MIT licensed · <a href="https://github.com/SatenderKumar3024/ai-agent-prompt-injection-lab/security">Responsible disclosure</a></footer></main></body></html>
