@@ -1,0 +1,54 @@
+name: Recover verified AgentGuard static release
+on:
+  push:
+    branches: [pages-recovery-final]
+    paths: ['.github/workflows/pages-recovery-final.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: '49159571022'
+          github-token: ${{ github.token }}
+          path: /tmp/pages-package
+      - name: Validate and extract static release
+        run: |
+          python - <<'PY'
+          import pathlib, tarfile, json
+          root=pathlib.Path('/tmp/agentguard-release');root.mkdir()
+          with tarfile.open('/tmp/pages-package/artifact.tar') as t:
+              seen=set()
+              for m in t.getmembers():
+                  name=m.name.removeprefix('./')
+                  if m.isdir():continue
+                  p=pathlib.PurePosixPath(name)
+                  assert m.isfile() and not p.is_absolute() and '..' not in p.parts and name not in seen, name
+                  assert p.suffix.lower() in {'.html','.json','.md','.svg','.png','.css','.js','.txt','.ico'} or name=='.nojekyll',name
+                  assert m.size<=5_000_000
+                  seen.add(name)
+                  dst=root.joinpath(*p.parts);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(t.extractfile(m).read())
+          assert {'index.html','agentguard.html','agentguard-report.json'}<=seen
+          r=json.loads((root/'agentguard-report.json').read_text())
+          assert r['metrics']['total']==24 and r['metrics']['passed']==24 and r['metrics']['unauthorized_evidence_cases']==0
+          assert r['metrics']['audit_verified']
+          (root/'release.json').write_text(json.dumps({'commit':'a27bc13745ff5d096134e52eb011b1be3d4e21d7','mode':'recorded','source_run':49159571022},indent=2))
+          (root/'.nojekyll').touch()
+          print('Validated static files', sorted(seen))
+          PY
+      - name: Preserve isolated static branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan agentguard-public
+          git rm -rf .
+          cp -a /tmp/agentguard-release/. .
+          git add .
+          git commit -m 'Recover verified AgentGuard recorded dashboard and original documentation'
+          git push origin HEAD:agentguard-public
